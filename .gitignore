@@ -1,0 +1,18 @@
+# Kubernetes configuration files with sensitive credentials
+kubeconfig.yaml
+
+# Local development files
+*.log
+*.retry
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+

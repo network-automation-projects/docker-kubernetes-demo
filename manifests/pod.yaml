@@ -1,0 +1,27 @@
+# Pod Manifest - Demonstrates Basic Container Deployment
+# 
+# This pod represents the most basic Kubernetes resource. A pod is a single instance
+# of a running process in your cluster. However, pods alone are fragile:
+# - If a pod crashes, Kubernetes will NOT automatically restart it
+# - Pods cannot scale horizontally
+# - No built-in load balancing or service discovery
+#
+# This is why we use Deployments (see deployment.yaml) which manage pods and provide
+# self-healing, scaling, and rolling updates.
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: coffee-pod
+  labels:
+    app: nccoffee
+spec:
+  containers:
+    - name: static-site
+      # Container image hosting a static website
+      image: thenetworkchuck/nccoffee:vacpot
+      imagePullPolicy: Always
+      ports:
+        - containerPort: 80
+          protocol: TCP
+

@@ -1,0 +1,42 @@
+# Deployment Manifest - Manages Pod Replicas with Self-Healing
+#
+# A Deployment provides declarative updates for Pods and ReplicaSets. Key benefits:
+# - Self-healing: Automatically replaces failed pods
+# - Scaling: Maintains desired number of replicas
+# - Rolling updates: Zero-downtime deployments
+# - Rollback: Can revert to previous versions
+#
+# This deployment maintains 20 replicas of the coffee application, ensuring
+# high availability and load distribution.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coffee-deployment
+  labels:
+    app: nccoffee
+spec:
+  # Number of pod replicas to maintain
+  # Kubernetes will automatically create/destroy pods to match this number
+  replicas: 20
+  selector:
+    matchLabels:
+      # Labels used to identify which pods this deployment manages
+      app: nccoffee
+  template:
+    metadata:
+      labels:
+        # Labels applied to pods created by this deployment
+        # Must match the selector above
+        app: nccoffee
+    spec:
+      containers:
+      - name: static-site
+        # Container image hosting a static website
+        image: thenetworkchuck/nccoffee:vacpot
+        # Always pull the latest image (useful for development)
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 80
+          protocol: TCP
+

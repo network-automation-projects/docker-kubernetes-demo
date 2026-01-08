@@ -1,0 +1,38 @@
+# Service Manifest - Exposes Deployment to Network Traffic
+#
+# A Service provides a stable network endpoint for accessing pods. It:
+# - Provides service discovery (DNS name for the service)
+# - Load balances traffic across all matching pods
+# - Abstracts away individual pod IPs (which change when pods restart)
+#
+# LoadBalancer type creates an external IP address, making the service
+# accessible from outside the cluster (cloud provider specific).
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: coffee-service
+  annotations:
+    # Cloud provider specific annotation (Linode in this case)
+    # Throttles connection rate to prevent overload
+    service.beta.kubernetes.io/linode-loadbalancer-throttle: "4"
+  labels:
+    app: coffee-service
+spec:
+  # LoadBalancer type creates an external IP address
+  # Alternative types: ClusterIP (internal only), NodePort (port on each node)
+  type: LoadBalancer
+  ports:
+  - name: http
+    # Port exposed by the service
+    port: 80
+    protocol: TCP
+    # Port on the target pods (must match containerPort in deployment)
+    targetPort: 80
+  selector:
+    # Selects pods with this label to route traffic to
+    # Must match labels in deployment.yaml
+    app: nccoffee
+  # No session affinity - requests can go to any pod
+  sessionAffinity: None
+
