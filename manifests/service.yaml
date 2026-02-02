@@ -8,6 +8,9 @@
 # LoadBalancer type creates an external IP address, making the service
 # accessible from outside the cluster (cloud provider specific).
 
+//so this file makes a website where user can see the service details?
+//yes, that's correct.
+
 apiVersion: v1
 kind: Service
 metadata:
